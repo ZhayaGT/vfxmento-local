@@ -1,0 +1,18 @@
+.layer-transform-tools{position:absolute;right:16px;top:12px;z-index:9;max-width:calc(100% - 32px);font-size:11px}
+.layer-transform-buttons{display:flex;gap:2px;padding:4px;border:1px solid #4a5e6b;border-radius:8px;background:#16232ef5;box-shadow:0 3px 12px #0004}
+.layer-transform-buttons button{display:grid;place-items:center;width:30px;height:30px;padding:6px;border:1px solid transparent;border-radius:6px;background:transparent;color:#91a5b5;cursor:pointer}
+.layer-transform-buttons button:hover{color:#d4e6ef;background:#324653}
+.layer-transform-buttons button[aria-pressed=true],.layer-transform-buttons button.active{color:#d0f37c;background:#3a512c;border-color:#708c42}
+.layer-transform-buttons button:disabled{opacity:.35;cursor:default}
+.layer-transform-buttons button:focus-visible,.layer-transform-overlay:focus-visible{outline:2px solid #d0f37c;outline-offset:2px}
+.layer-transform-buttons svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.layer-transform-buttons button[data-layer-snap-settings]{border-left-color:#4a5e6b;margin-left:2px}
+.layer-transform-snaps{display:grid;gap:7px;padding:10px;margin-top:4px;border:1px solid #4a5e6b;border-radius:8px;background:#16232ef5;box-shadow:0 5px 16px #0004}
+.layer-transform-snaps label{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;color:#c8d6df}
+.layer-transform-snaps select{min-width:0;width:100%;background:#202e3a;color:#c8d6df;border:1px solid #4a5e6b;border-radius:4px;padding:3px}
+.layer-transform-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:7;touch-action:none;outline:none}
+.layer-transform-hint{margin:4px 0 0;padding:6px;background:#16232ef5;color:#a9bac5;border-radius:4px;max-width:180px}
+.layer-transform-overlay[hidden],.layer-transform-snaps[hidden],.layer-transform-hint[hidden]{display:none}
+.canvas-wrap .lp-tool-badge{top:58px;right:16px}
+/* Panning focuses the viewport for shortcuts; its native ring looks like a white frame. */
+.canvas-wrap:focus{outline:none}

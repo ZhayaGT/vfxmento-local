@@ -1,0 +1,40 @@
+/* Shared workspace layout. Keep the real inputs, reset handlers and save state. */
+.prow:has(>.prow-ctl input[type=number]){display:grid;grid-template-columns:minmax(0,1fr) 68px 28px;grid-template-rows:28px 24px;gap:2px 8px;margin-bottom:8px}
+.prow:has(>.prow-ctl input[type=number])>.prow-top,.prow:has(>.prow-ctl input[type=number])>.prow-ctl{display:contents}
+.prow:has(>.prow-ctl input[type=number])>.prow-top>label{grid-column:1;grid-row:1;min-width:0;font-size:13px;align-self:center;padding-right:16px}
+.prow:has(>.prow-ctl input[type=number]) .pval{display:none}
+.prow:has(>.prow-ctl input[type=number])>.prow-top>.enh-star{grid-column:1;grid-row:1;justify-self:end;align-self:center}
+.prow:has(>.prow-ctl input[type=number])>.prow-top>button:not(.param-reset){grid-column:1/-1;grid-row:3;justify-self:start}
+.prow:has(>.prow-ctl input[type=number]) .param-reset{grid-column:3;grid-row:1;width:28px;height:28px}
+.prow:has(>.prow-ctl input[type=number]) input[type=number]{grid-column:2;grid-row:1;width:68px;min-width:0;height:28px;font-size:13px;text-align:right}
+.prow:has(>.prow-ctl input[type=number]) input[type=range]{grid-column:1/-1;grid-row:2;width:100%;height:24px;margin:0}
+.rail-params .pgroup{border:0;border-radius:0;box-shadow:none;margin:0 0 10px;padding:0 12px 10px}
+.rail-params .pgroup+.pgroup{border-top:1px solid var(--line,#34404c);padding-top:10px}
+.rail-params .pgroup-hd{min-height:30px;padding:0 0 8px;font-size:13px}
+.rail-params .pgroup-hd::before{display:none}
+.workshop-control{display:grid!important;grid-template-columns:minmax(65px,1fr) 68px auto auto 28px;grid-template-rows:minmax(28px,auto) 24px;gap:2px 6px;margin-bottom:8px!important}
+.workshop-control .control-header,.workshop-control .parameter-state,.workshop-control .control-inputs{display:contents!important}
+.workshop-control .control-header>span:first-child{grid-column:1;grid-row:1;align-self:center;min-width:0;font-size:13px;line-height:1.4}
+.workshop-control .parameter-state output{display:none!important}
+.workshop-control .parameter-state small{grid-column:3;grid-row:1;align-self:center}
+.workshop-control .parameter-state .param-reset{grid-column:5;grid-row:1;width:28px;height:28px}
+.workshop-control .parameter-state .keyframe-button{grid-column:4;grid-row:1;align-self:center}
+.workshop-control input[type=number]{grid-column:2;grid-row:1;width:68px!important;min-width:0;height:28px;font-size:13px!important;text-align:right}
+.workshop-control input[type=range]{grid-column:1/-1;grid-row:2;width:100%!important;height:24px;margin:0}
+.workspace-menu-trigger{min-height:32px;padding:6px 12px;border:1px solid var(--line,#34495a);border-radius:6px;background:var(--panel2,#253344);color:var(--text,#edf0f4);font:inherit;white-space:nowrap;cursor:pointer}
+.workspace-menu[popover]{position:fixed;inset:auto;margin:0;width:220px;max-height:75vh;overflow:auto;padding:6px;z-index:10000;border:1px solid var(--line,#34495a);border-radius:8px;background:var(--panel,#16222d);color:var(--text,#edf0f4);box-shadow:0 8px 24px #0004}
+.workspace-menu[popover]::backdrop{background:transparent}
+.workspace-menu[popover]:popover-open{display:grid;gap:3px}
+.workspace-menu[popover] button{display:block;width:100%;min-height:36px;border:0!important;border-radius:4px;padding:8px 12px!important;background:transparent!important;color:inherit!important;text-align:left;font:inherit;white-space:normal}
+.workspace-menu[popover] button:hover,.workspace-menu[popover] button:focus-visible{background:var(--panel2,#253344)!important;outline:1px solid var(--line,#45586c)}
+.workspace-menu[popover] button[hidden]{display:none!important}
+.workspace-menu[popover] strong{color:inherit!important}
+.toolbar-actions>.seg:empty{display:none}
+.workshop-title,.project-title strong{color:var(--text,#edf0f4)}
+.workshop-toolbar>.cloud-current-status{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+@media(max-width:1400px){.workshop-toolbar>.cloud-current-status{max-width:95px}.workshop-toolbar{gap:8px}.workshop-title{max-width:180px}}
+/* One unclipped, noninteractive hint shared by both workshops and their dialogs. */
+.workshop-control-hint{position:fixed;inset:auto;margin:0;z-index:2147483646;box-sizing:border-box;width:max-content;max-width:min(360px,calc(100vw - 16px));padding:10px 12px;border:1px solid var(--site-line,var(--line,#34495a));border-radius:8px;background:var(--site-panel,var(--panel,#16222d));color:var(--site-text,var(--text,var(--tx,#edf0f4)));box-shadow:0 6px 24px #0004;font:12px/1.65 Inter,"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0;text-align:left;white-space:pre-line;overflow-wrap:anywhere;pointer-events:none}
+.workshop-control-hint[hidden]{display:none!important}
+.workshop-control-hint{transition:none!important;animation:none!important}
+.workshop-control-hint::backdrop{background:transparent;pointer-events:none}

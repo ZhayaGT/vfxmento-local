@@ -1,0 +1,245 @@
+/* Scoped account form for the workshop and Q&A; editor styles stay independent. */
+/* Login, signup and password recovery share these actions on all three pages. */
+:is(.account-center-dialog .account-form-actions,.site-auth-dialog .site-auth-actions){width:100%;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:25px 0 0}
+:is(.account-center-dialog .account-form-actions #account-submit,.site-auth-dialog .site-auth-primary){grid-column:1;width:100%;height:48px;min-height:48px;padding:11px;border:1px solid #d7ff88;border-radius:11px;background:linear-gradient(120deg,#d7ff73,#b8ef4e);box-shadow:0 7px 24px #b6ef4918;color:#17250a;font-size:14px;font-weight:700;letter-spacing:.3px}
+:is(.account-center-dialog .account-form-actions .secondary,.site-auth-dialog .site-auth-link){grid-column:2;justify-self:stretch;width:100%;min-width:0;height:48px;min-height:48px;margin:0;padding:11px;border:1px solid #3a4e65;border-radius:11px;background:#1b2939;color:#e4edf8;font-size:14px;font-weight:650;box-shadow:none}
+:is(.account-center-dialog .account-form-actions .secondary,.site-auth-dialog .site-auth-link):hover{border-color:#6b829a;background:#243447;color:#f2f6ff;filter:none}
+:is(.account-center-dialog #account-back,.site-auth-dialog [data-auth=back]){margin-top:0}
+.site-auth-dialog{box-sizing:border-box;color-scheme:dark;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);margin:auto;padding:32px;border:1px solid #344253;border-radius:20px;background:linear-gradient(145deg,#1b2736,#101820 85%);color:#edf2fa;box-shadow:0 30px 100px #0008;font:14px/1.6 Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow:auto}
+.site-auth-dialog::backdrop{background:#03070bcc;backdrop-filter:blur(7px)}
+.site-auth-dialog [hidden]{display:none!important}
+.site-auth-dialog *{box-sizing:border-box}
+.site-auth-dialog .site-auth-head{display:flex;align-items:center;gap:14px}
+.site-auth-dialog .site-auth-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #c9fa6230;border-radius:14px;background:#ccff660a;color:#d4ff68;flex:none}
+.site-auth-dialog .site-auth-mark svg{width:25px;height:25px}
+.site-auth-dialog .site-auth-head p{margin:0 0 2px;font-size:12px;color:#aab9ca}
+.site-auth-dialog h2{margin:0;font-size:24px;line-height:1.4;font-weight:750;color:#f2f6ff}
+.site-auth-dialog button{font:inherit;cursor:pointer}
+.site-auth-dialog button:disabled{opacity:.5;cursor:wait}
+.site-auth-dialog [data-auth=close]{align-self:flex-start;margin:-4px -8px 0 auto;padding:3px 10px;border:0;border-radius:8px;background:none;color:#a2b3c6;font-size:20px}
+.site-auth-dialog [data-auth=close]:hover{background:#ffffff0a;color:#fff}
+.site-auth-dialog .site-auth-subtitle{margin:20px 0 26px;padding-bottom:22px;border-bottom:1px solid #ffffff0b;font-size:13px;line-height:1.8;color:#aab9ca}
+.site-auth-dialog .site-auth-footer{display:flex;justify-content:flex-end;margin-top:12px}
+.site-auth-dialog .site-auth-footer:not(:has(>button:not([hidden]))){display:none}
+.site-auth-dialog .site-auth-footer .site-auth-link{width:auto;min-height:28px;height:auto;padding:3px 0;border:0;border-radius:3px;background:none;color:#98aabd;font-size:12px;font-weight:400;box-shadow:none}
+.site-auth-dialog .site-auth-footer .site-auth-link:hover{background:none;color:#d4ff68;text-decoration:underline;text-underline-offset:4px;filter:none}
+.site-auth-dialog label{display:block;margin:0 0 20px;font-size:13px;font-weight:650;color:#d8e1ed}
+.site-auth-dialog input{display:block;width:100%;min-width:0;height:46px;margin-top:8px;padding:10px 13px;border:1px solid #3a4e65;border-radius:10px;outline:0;background:#0c131d;color:#edf2fa;font:14px/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif}
+.site-auth-dialog input::placeholder{color:#708096}
+.site-auth-dialog input:focus{border-color:#b8dd6c;box-shadow:0 0 0 3px #ccff6610}
+.site-auth-dialog .site-auth-code-label{margin:0 0 8px}
+.site-auth-dialog .site-auth-code-row{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:10px}
+.site-auth-dialog .site-auth-code-row input{margin:0}
+.site-auth-dialog .site-auth-code-row button{min-width:0;padding:9px 7px;border:1px solid #3a4e65;border-radius:10px;background:#1b2939;color:#e4edf8;font-size:12px;font-weight:650}
+.site-auth-dialog .site-auth-help{margin:10px 0 24px;color:#8e9fb4;font-size:12px;line-height:1.7}
+.site-auth-dialog .site-auth-message{margin:15px 0 0;padding:11px 13px;border:1px solid #88d5e325;border-radius:9px;background:#88d5e309;color:#c1d7e5;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.site-auth-dialog .site-auth-message:empty{display:none}
+.site-auth-dialog button:focus-visible{outline:2px solid #d4ff68;outline-offset:3px}
+@media(max-width:560px){.site-auth-dialog{padding:24px 22px 18px;border-radius:17px}.site-auth-dialog h2{font-size:22px}.site-auth-dialog input{font-size:16px}.site-auth-dialog .site-auth-code-row{grid-template-columns:minmax(0,1fr) 106px;gap:8px}}
+/* Shared resend verification for the homepage and tool account dialogs. */
+.email-image-check{display:grid;grid-template-columns:200px minmax(110px,1fr);gap:10px;align-items:center;margin:12px 0;padding:12px;border:1px solid #d7dfeb;border-radius:10px;background:#f4f7fb;color:#243e60}
+.email-image-check[hidden]{display:none}
+.email-image-check img{display:block;max-width:100%;height:auto;border-radius:6px}
+.email-image-check label{display:grid;gap:5px;font-size:12px}
+.email-image-check input{min-width:0;width:100%;box-sizing:border-box}
+.email-image-check button{grid-column:1/-1;justify-self:start}
+@media(max-width:480px){.email-image-check{grid-template-columns:1fr}}
+
+/* Account card and announcement only: no header/grid/page geometry overrides. */
+.header-notice a.announcement-copy{display:block;color:inherit;text-decoration:none;border-radius:3px}
+.header-notice a.announcement-copy:hover strong{text-decoration:underline;text-underline-offset:3px}
+.header-notice a.header-notice-badge{text-decoration:none}
+.header-notice a.header-notice-badge:hover{border-color:#94b855;color:#d4ff68}
+.header-notice a.header-notice-badge:focus-visible{outline:2px solid #d4ff68;outline-offset:3px}
+.topbar.site-header #account-open.account-open-signed-in.header-account-card{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:180px;min-width:0;height:44px;min-height:44px;margin:0;padding:5px 11px;border:1px solid #465567;border-radius:11px;background:linear-gradient(125deg,#25313e,#18232e);box-shadow:inset 0 1px #ffffff0b,0 5px 18px #0003;color:#eef3f8;line-height:1.4;text-align:left}
+.topbar.site-header #account-open.header-account-card:hover{border-color:#94b855;background:linear-gradient(125deg,#2d3b43,#202c32)}
+.header-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#dfff8b,#8fae4e);color:#253419;font-size:13px;font-weight:800}
+.header-account-copy{min-width:0}.header-account-copy strong{display:block;font-size:14px;font-weight:700}.header-account-copy small{display:block;font-size:10px;font-weight:400;white-space:nowrap;color:#98a8b8}.header-account-copy b{color:#cfe69f;font-weight:500}.header-account-chevron{margin-left:auto;color:#8193a5;font-size:15px}
+.header-account-panel,.header-notice-panel{position:fixed;z-index:1000;box-sizing:border-box;width:254px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:16px;border:1px solid #3b4a59;border-radius:12px;background:#17212c;color:#eef3f8;box-shadow:0 20px 60px #0009;font:13px/1.5 Inter,"Microsoft YaHei",sans-serif}
+.header-account-panel[hidden],.header-notice-panel[hidden]{display:none!important}
+.header-account-profile{display:flex;gap:11px;align-items:center;padding-bottom:15px;border-bottom:1px solid #283440}.header-account-profile>div{min-width:0}.header-account-name{display:block;overflow-wrap:anywhere}.header-account-profile small{display:block;font-size:10px;color:#8c9cac}.header-wallet{display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px;color:#9eacbb;font-size:11px}.header-wallet strong{font-size:20px;color:#d4ff68}
+.header-credit-breakdown{display:grid;gap:9px;padding:0 0 16px;color:#9eacbb;font-size:11px;border-bottom:1px solid #283440;margin-bottom:8px}.header-credit-breakdown>span{display:flex;justify-content:space-between;gap:12px}.header-credit-breakdown strong{font-size:12px;font-weight:600;color:#e7edf4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.header-credit-breakdown .credit-legacy-note{font-size:10px;line-height:1.6;color:#9eacbb}
+.header-credit-breakdown,.credit-breakdown{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+.header-credit-breakdown>span,.credit-breakdown>span{display:inline-flex;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:4px;padding:0 8px 0 0;margin:0;border:0;border-radius:0;border-right:1px solid #3a4652;color:#9eacbb;font-size:11px;line-height:1.6;white-space:nowrap}
+.header-credit-breakdown>span:first-child,.credit-breakdown>span:first-child{padding-left:0}.header-credit-breakdown>span:last-of-type,.credit-breakdown>span:last-of-type{border-right:0}
+.header-credit-breakdown strong,.credit-breakdown strong{font-size:11px;font-weight:500;color:#b6c1cc}.header-credit-breakdown .credit-legacy-note,.credit-breakdown .credit-legacy-note{flex-basis:100%}
+.header-account-panel>a,.header-account-panel>.ai-watermark-entry,.header-account-panel>#account-bar-logout{box-sizing:border-box;display:block;width:100%;min-height:38px;padding:10px;border:0;border-radius:6px;background:transparent;text-align:left;color:#c3cdda;text-decoration:none;font:12px/1.5 Inter,"Microsoft YaHei",sans-serif;cursor:pointer}.header-account-panel>a span{float:right}.header-account-panel>a:hover,.header-account-panel>.ai-watermark-entry:hover,.header-account-panel>#account-bar-logout:hover{background:#24323e;color:#fff}.header-account-panel>#account-bar-logout{margin-top:7px;padding-top:13px;border-top:1px solid #283440;border-radius:0;color:#81909f}.header-account-panel>#account-bar-logout[hidden]{display:none}.header-account-panel a:focus-visible,.header-account-panel button:focus-visible,.header-notice .announcement-copy:focus-visible{outline:2px solid #d4ff68;outline-offset:2px}
+.review-workbench .site-header .workbench-top-notices>.announcement-bar.header-notice{gap:10px;background:transparent;border-color:transparent;box-shadow:none}
+.header-notice-badge{flex:none;padding:2px 6px;border:1px solid #344532;border-radius:5px;background:#1b251e;color:#c9e99b;font:10px/1.4 "Microsoft YaHei",sans-serif}.header-notice .announcement-copy{cursor:pointer}.review-workbench .site-header .header-notice .announcement-copy strong{color:#d1dcc7;font-weight:600}.review-workbench .site-header .header-notice .announcement-copy p{color:#8e9cab}.header-notice-panel{width:420px;padding:20px}.header-notice-panel>strong{font-size:14px;color:#e5eedc}.header-notice-panel>p{margin:12px 0 0;color:#a3b1bf;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.topbar.site-header #account-open.header-account-card{width:150px;height:40px;min-height:40px;gap:7px;padding:4px 8px}.header-account-copy strong{font-size:12px}.header-account-copy small{font-size:9px}.header-avatar{width:28px;height:28px}}
+
+/* Hide only the review workspace while a direct account destination initializes. */
+.account-entry-pending body>main>:not(dialog),.account-entry-pending body>footer,.account-entry-pending .workbench-top-notices,.account-entry-pending .site-status{display:none!important}
+#account-entry-shell{max-width:900px;margin:60px auto;padding:32px;color:#edf0f4}#account-entry-shell h1{font-size:28px}#account-entry-shell p{color:#9aabba;font-size:14px}#account-entry-shell>div{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:26px}#account-entry-shell button,#account-entry-shell a{font:13px/1.5 "Microsoft YaHei",sans-serif;color:#cfe69f}#account-entry-shell button{border:1px solid #465567;border-radius:8px;background:#1b2834;padding:9px 16px;cursor:pointer}
+
+.header-member-card,.header-storage-card{border:1px solid #354333;border-radius:9px;padding:12px;margin-top:12px}.header-member-card{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(120deg,#283326,#1d2927)}.header-member-card[hidden],.header-storage-card[hidden]{display:none!important}.header-member-card strong{font-size:13px;color:#eef6d9}.header-member-card button,.header-storage-card button{font:inherit;font-size:11px;border:1px solid #52653b;border-radius:6px;background:#25351e;color:#d4ff80;padding:5px 8px;white-space:nowrap;cursor:pointer}.header-storage-card{padding:8px 12px;border-color:#344453;background:#111c26;margin-bottom:10px}.header-storage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#a7b7c6;font-size:11px}.header-storage-head>span{display:flex;gap:5px;align-items:center}.header-storage-head svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}.header-storage-card>strong{display:block;margin-top:6px;font-size:15px;font-variant-numeric:tabular-nums}.header-storage-card button:disabled{opacity:.45;cursor:default}
+.account-membership-dialog{box-sizing:border-box;width:min(540px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:24px;border:1px solid #3b4a59;border-radius:14px;background:#17212c;color:#eef3f8;font:13px/1.6 Inter,"Microsoft YaHei",sans-serif}.account-membership-dialog::backdrop{background:#050a10bd;backdrop-filter:blur(5px)}.account-membership-dialog header{display:flex;justify-content:space-between;align-items:center;font-size:18px}.account-membership-dialog button{border:1px solid #52653b;border-radius:6px;background:#25351e;color:#d4ff80;padding:6px 12px;cursor:pointer}.account-membership-dialog article{padding:14px;border:1px solid #344453;border-radius:9px;margin:12px 0}.account-membership-dialog article[data-current=true]{background:#233020;border-color:#5c713e}.account-membership-dialog p{color:#a5b5c3;font-size:12px;margin:8px 0}.account-membership-dialog button:focus-visible{outline:2px solid #d4ff68;outline-offset:2px}
+.account-membership-dialog .membership-close{box-sizing:border-box;display:grid;place-items:center;flex:none;width:36px;min-width:36px;height:36px;min-height:36px;margin:0;padding:0;appearance:none;border:1px solid var(--site-line,#344354);border-radius:9px;background:transparent;color:var(--site-muted,#aab8c5);line-height:1;transition:background-color .15s,border-color .15s,color .15s}
+.account-membership-dialog .membership-close svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.account-membership-dialog .membership-close:hover:not(:disabled){filter:none;background:var(--site-hover,var(--site-raised,#243347));border-color:var(--site-line-strong,#425267);color:var(--site-text,#eef3f8)}
+.account-membership-dialog .membership-close:focus-visible{outline:2px solid var(--site-accent,#d4ff68);outline-offset:3px}
+@media(max-width:480px){.account-membership-dialog .membership-close{width:44px;min-width:44px;height:44px;min-height:44px}}
+.membership-guide{margin-top:18px;padding:16px;background:#101923;border:1px solid #304252;border-radius:10px}
+.membership-guide strong{font-size:13px;color:#dce9f1}.membership-guide p{white-space:pre-line;line-height:1.9}
+.membership-entry-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.membership-entry-actions a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border:1px solid var(--site-line,#52653b);border-radius:9px;background:var(--site-raised,#25351e);color:var(--site-text,#dcf5b4);text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.4;transition:background-color .15s,border-color .15s,color .15s}
+.membership-entry-actions .membership-buy{background:var(--site-accent,#d4ff68);border-color:var(--site-accent,#d4ff68);color:var(--site-ink,#1a2909)}
+.membership-entry-actions a:hover:not([aria-disabled=true]){background:var(--site-hover,var(--site-selected,#2c3e25));border-color:var(--site-line-strong,#52653b)}
+.membership-entry-actions .membership-buy:hover:not([aria-disabled=true]){background:var(--site-accent-hover,var(--site-accent,#d4ff68));border-color:var(--site-accent,#d4ff68)}
+.membership-entry-actions a[aria-disabled=true]{opacity:.45;pointer-events:none}
+.membership-entry-actions a:focus-visible{outline:2px solid var(--site-accent,#d4ff68);outline-offset:3px}
+.account-membership-dialog .membership-entry-status{margin-top:12px;line-height:1.7}
+@media(max-width:420px){.account-membership-dialog{padding:20px}.membership-entry-actions{gap:9px}.membership-entry-actions a{font-size:13px}}
+.ai-watermark-entry{display:block;width:100%;text-align:left;padding:12px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}.ai-watermark-entry:hover{background:#ffffff0d}.ai-watermark-dialog{box-sizing:border-box;width:min(700px,calc(100vw - 32px));max-height:88vh;overflow:auto;padding:28px 30px;border:1px solid #3b4149;border-radius:16px;background:#1b1d20;color:#eee;font:14px/1.8 Inter,"Microsoft YaHei",sans-serif}.ai-watermark-dialog::backdrop{background:#000a}.ai-watermark-dialog header{display:flex;align-items:center;justify-content:space-between;gap:20px}.ai-watermark-dialog h2{margin:0;font-size:20px}.ai-watermark-dialog [data-close]{border:0;background:none;color:#aaa;font-size:28px;cursor:pointer}.ai-watermark-dialog p{color:#b9bcc2;margin:14px 0}.ai-watermark-dialog .ai-watermark-scope{padding:12px 14px;background:#ffffff05;border:1px solid #ffffff12;border-radius:8px;font-size:12px}.ai-watermark-control{display:flex;align-items:center;gap:10px;position:relative;cursor:pointer;margin-top:24px}.ai-watermark-control input{position:absolute;opacity:0;width:44px;height:26px}.ai-watermark-switch{width:44px;height:26px;border-radius:20px;background:#62666c;position:relative;flex-shrink:0}.ai-watermark-switch::after{content:'';position:absolute;width:20px;height:20px;top:3px;left:3px;border-radius:50%;background:white;transition:transform .15s}.ai-watermark-control input:checked+.ai-watermark-switch{background:#b7dc60}.ai-watermark-control input:checked+.ai-watermark-switch::after{transform:translateX(18px)}.ai-watermark-control input:focus-visible+.ai-watermark-switch{outline:2px solid #b7dc60;outline-offset:4px}.ai-watermark-control [data-state]{font-size:12px;color:#afb79e}.ai-watermark-dialog .ai-watermark-help{font-size:12px;color:#91959b}.ai-watermark-dialog footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:26px}.ai-watermark-dialog [data-status]{font-size:12px;color:#c7d8a8}.ai-watermark-dialog [data-save]{border:0;border-radius:8px;background:#c5e894;color:#17210d;font:inherit;font-weight:600;padding:10px 22px;white-space:nowrap;cursor:pointer}.ai-watermark-dialog button:disabled{opacity:.5;cursor:wait}@media(max-width:480px){.ai-watermark-dialog{padding:20px}.ai-watermark-dialog h2{font-size:17px}}
+.ai-watermark-switch{pointer-events:none}
+.credit-breakdown>.credit-member-line{flex-basis:100%;border:0;padding-left:0;flex-wrap:wrap;white-space:normal}.credit-member-line time{font:inherit;color:#9eacbb;margin-left:8px}
+
+/* Reference motion: a short central reveal with a gently dimming backdrop. */
+.ai-watermark-copy{margin-top:16px}.ai-watermark-dialog .ai-watermark-copy p{margin:0}.ai-watermark-dialog .ai-watermark-control{margin-top:18px}.ai-watermark-dialog .ai-watermark-help{margin:10px 0 0}.ai-watermark-dialog footer{margin-top:18px}
+.ai-watermark-dialog[open]{animation:ai-watermark-enter 220ms cubic-bezier(.2,.7,.2,1) both}
+.ai-watermark-dialog[open]::backdrop{animation:ai-watermark-backdrop-enter 220ms ease-out both}
+.ai-watermark-dialog[open].is-closing{animation:ai-watermark-exit 160ms ease-in both;pointer-events:none}
+.ai-watermark-dialog[open].is-closing::backdrop{animation:ai-watermark-backdrop-exit 160ms ease-in both}
+.ai-watermark-switch{transition:background-color 180ms ease}
+.ai-watermark-switch::after{transition:transform 180ms cubic-bezier(.2,.7,.2,1)}
+.ai-watermark-control:has(input:disabled){cursor:wait;opacity:.65}
+@keyframes ai-watermark-enter{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ai-watermark-exit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(5px) scale(.98)}}
+@keyframes ai-watermark-backdrop-enter{from{background:#0000}to{background:#000a}}
+@keyframes ai-watermark-backdrop-exit{from{background:#000a}to{background:#0000}}
+@media(prefers-reduced-motion:reduce){.ai-watermark-dialog[open],.ai-watermark-dialog[open]::backdrop{animation:none!important}.ai-watermark-switch,.ai-watermark-switch::after{transition:none}}
+
+.ai-watermark-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ai-watermark-inline button{border:1px solid #68705c;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:inherit;padding:2px 7px;cursor:pointer}
+
+/* Light account surfaces are paired with their text, including dynamically mounted dialogs.
+   Component scope deliberately outranks the shared palette without affecting blue or gray. */
+html[data-site-theme="light"] :is(.header-account-panel,.header-notice-panel,.account-center-dialog,.site-auth-dialog,.account-membership-dialog,.ai-watermark-dialog){color-scheme:light;background:var(--site-panel)!important;color:var(--site-text)!important;border-color:var(--site-line-strong)!important;box-shadow:0 20px 60px #20252b24}
+html[data-site-theme="light"] .topbar.site-header #account-open.account-open-signed-in.header-account-card{background:var(--site-panel)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important;box-shadow:0 2px 8px var(--site-shadow)}
+html[data-site-theme="light"] .topbar.site-header #account-open.header-account-card:hover{background:var(--site-raised)!important;border-color:var(--site-line-strong)!important}
+html[data-site-theme="light"] :is(.header-avatar,.account-avatar){background:#e6ebdf!important;color:#35432a!important;box-shadow:none}
+html[data-site-theme="light"] :is(.header-account-panel,.account-center-dialog,.site-auth-dialog,.account-membership-dialog,.ai-watermark-dialog) :is(h2,h3,h4,label,strong){color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.header-account-copy strong,.header-account-name,.header-storage-card>strong,#signed-in-name){color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.header-account-copy small,.header-account-copy b,.header-account-chevron,.header-account-profile small,.header-storage-head,.header-wallet,.header-credit-breakdown>span,.header-credit-breakdown strong,.header-credit-breakdown .credit-legacy-note,.account-dialog-kicker,.account-dialog-subtitle,.account-kicker,.credit-breakdown>span,.credit-breakdown strong,.credit-member-line time){color:var(--site-muted)!important}
+html[data-site-theme="light"] .header-account-panel .header-wallet strong{color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.header-member-card,.header-storage-card){background:var(--site-field)!important;border-color:var(--site-line)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .header-account-panel :is(a,button){color:var(--site-text)!important}
+html[data-site-theme="light"] .header-account-panel :is(.header-member-card,.header-storage-card) button{background:var(--site-panel)!important;color:var(--site-text)!important;border-color:var(--site-line-strong)!important}
+html[data-site-theme="light"] .header-account-panel :is(a,button):hover:not(:disabled){background:var(--site-raised)!important;color:var(--site-text)!important;border-color:var(--site-line-strong)!important}
+html[data-site-theme="light"] .header-account-panel #account-bar-logout{color:var(--site-muted)!important;border-color:var(--site-line)!important}
+html[data-site-theme="light"] .header-account-panel #account-bar-logout:hover{color:var(--site-danger)!important}
+html[data-site-theme="light"] :is(.header-account-profile,.header-credit-breakdown,.header-credit-breakdown>span,.credit-breakdown>span,.account-dialog-subtitle){border-color:var(--site-line)!important}
+html[data-site-theme="light"] :is(.header-notice-panel>p,.account-membership-dialog p,.account-membership-dialog .membership-entry-status,.site-auth-dialog .site-auth-head p,.site-auth-dialog .site-auth-subtitle,.site-auth-dialog .site-auth-help,.ai-watermark-dialog p,.ai-watermark-dialog .ai-watermark-help,.ai-watermark-control [data-state],.ai-watermark-dialog [data-status]){color:var(--site-muted)!important}
+html[data-site-theme="light"] :is(.account-membership-dialog article,.account-membership-dialog .membership-guide,.ai-watermark-dialog .ai-watermark-scope){background:var(--site-field)!important;border-color:var(--site-line)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .account-membership-dialog article[data-current=true]{background:var(--site-selected)!important;border-color:var(--site-accent-line)!important}
+html[data-site-theme="light"] .account-membership-dialog :is(button,.membership-entry-actions a){background:var(--site-raised)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .account-membership-dialog .membership-entry-actions .membership-buy{background:var(--site-accent)!important;border-color:var(--site-accent)!important;color:var(--site-ink)!important}
+html[data-site-theme="light"] .account-membership-dialog :is(button,.membership-entry-actions a):hover:not(:disabled):not([aria-disabled=true]){background:var(--site-line)!important}
+html[data-site-theme="light"] .account-membership-dialog .membership-entry-actions .membership-buy:hover:not([aria-disabled=true]){background:var(--site-accent-hover)!important}
+html[data-site-theme="light"] :is(.account-center-dialog .account-dialog-close,.site-auth-dialog [data-auth=close],.account-membership-dialog .membership-close,.ai-watermark-dialog [data-close]){background:transparent!important;color:var(--site-muted)!important}
+html[data-site-theme="light"] :is(.account-center-dialog .account-dialog-close,.site-auth-dialog [data-auth=close],.account-membership-dialog .membership-close,.ai-watermark-dialog [data-close]):hover{background:var(--site-raised)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .site-auth-dialog :is(.site-auth-link,.site-auth-code-row button){background:var(--site-raised)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .site-auth-dialog .site-auth-footer .site-auth-link{background:transparent!important;color:var(--site-muted)!important}
+html[data-site-theme="light"] .site-auth-dialog .site-auth-footer .site-auth-link:hover{color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.account-center-dialog #account-message,.site-auth-dialog .site-auth-message){background:var(--site-raised)!important;color:var(--site-text)!important;border-color:var(--site-line)!important}
+html[data-site-theme="light"] .site-auth-dialog .site-auth-message.error{color:var(--site-danger)!important}
+html[data-site-theme="light"] .account-center-dialog #account-form-note{color:var(--site-muted)!important}
+html[data-site-theme="light"] :is(.account-dialog-mark,.site-auth-dialog .site-auth-mark){background:var(--site-raised)!important;border-color:var(--site-line)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.account-center-dialog,.site-auth-dialog) input{box-shadow:none!important}
+html[data-site-theme="light"] .ai-watermark-dialog [data-save]{background:var(--site-accent)!important;color:var(--site-ink)!important}
+html[data-site-theme="light"] .ai-watermark-dialog .ai-watermark-switch{background:#7a828a}
+html[data-site-theme="light"] .ai-watermark-dialog input:checked+.ai-watermark-switch{background:var(--site-accent)}
+
+/* Full personal center: navigation, task cards, wallet, guides and account security. */
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-sidebar,.workbench-account-stat,.account-wallet-summary,.credit-overview,.credit-redeem-panel,.credit-ledger,.account-security-card,.account-guide-card,.account-design-case,.account-empty-state,.workbench-filter-empty,.case-loading,#history-section,#referral-section,#support-feedback-form,#account-pane-security>a,#account-pane-security>p:has(a)){background:var(--site-panel)!important;border-color:var(--site-line)!important;color:var(--site-text)!important;box-shadow:none}
+html[data-site-theme="light"] :is(.account-center-dialog .credit-overview,.account-center-dialog .credit-redeem-panel,.account-center-dialog #credit-shop,.workbench-account-page #credit-shop,.workbench-account-page .design-case-editor,.workbench-account-page .design-case-confirm,.workbench-account-page .workbench-task-filters,.workbench-account-page #account-pane-design>p.help,.workbench-account-page #support-feedback-status:not(:empty)){background:var(--site-field)!important;border-color:var(--site-line)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .workbench-account-page :is(h1,h2,h3,h4,label,.workbench-account-kicker,.workbench-account-stat strong,.credit-balance,.credit-ledger summary,.history-row strong,.design-case-confirm p){color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.account-center-dialog,.workbench-account-page) :is(.credit-overview>span,.credit-shop-kicker,.credit-transaction time,.account-step-number,.account-empty-state,.design-case-count,.account-kicker,.credit-breakdown>span,.credit-breakdown strong,.credit-legacy-note,.credit-member-line time){color:var(--site-muted)!important}
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-description,.workbench-account-private,.workbench-account-stat span,.help,.muted){color:var(--site-muted)!important}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-private{background:var(--site-field)!important;border-color:var(--site-line)!important}
+html[data-site-theme="light"] :is(.account-center-dialog,.workbench-account-page) :is(.credit-transaction,.credit-ledger,.account-guide-item+.account-guide-item,.account-profile,.account-actions,.design-case-actions){border-color:var(--site-line)!important}
+html[data-site-theme="light"] :is(.account-center-dialog,.workbench-account-page) .credit-transaction span{color:var(--site-text)!important}
+html[data-site-theme="light"] :is(.account-center-dialog,.workbench-account-page) .credit-transaction.credit-in span{color:var(--site-success)!important}
+html[data-site-theme="light"] :is(.account-center-dialog,.workbench-account-page) :is(.credit-message,#account-logout,.design-case-delete){color:var(--site-danger)!important}
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-nav .workbench-tab,.account-actions .text-button,#account-back-to-review,.workbench-account-group .button.primary,.history-row .button[href],#credit-shop-link){background:var(--site-panel)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important;box-shadow:none}
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-nav .workbench-tab,.workbench-task-filters .button)[aria-selected=true],html[data-site-theme="light"] .workbench-account-page .workbench-task-filters .button[aria-pressed=true]{background:var(--site-raised)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-group .account-primary-action,#credit-submit,#bind-email-submit,#referral-copy,#support-feedback-form>button[type=submit],.account-empty-state>.button.primary){background:var(--site-accent)!important;border-color:var(--site-accent)!important;color:var(--site-ink)!important}
+html[data-site-theme="light"] .workbench-account-page :is(button,a.button,.account-actions .text-button):hover:not(:disabled):not([aria-disabled=true]){background:var(--site-raised)!important;border-color:var(--site-line-strong)!important;filter:none}
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-group .account-primary-action,#credit-submit,#bind-email-submit,#referral-copy,#support-feedback-form>button[type=submit],.account-empty-state>.button.primary):hover:not(:disabled){background:var(--site-accent-hover)!important}
+html[data-site-theme="light"] :is(.account-status-badge,.account-status-badge.is-new){background:var(--site-raised)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] #account-entry-shell{color:var(--site-text)}
+html[data-site-theme="light"] #account-entry-shell :is(p,a){color:var(--site-muted)}
+html[data-site-theme="light"] #account-entry-shell button{background:var(--site-panel);color:var(--site-text);border-color:var(--site-line-strong)}
+/* Disabled states use explicit colors: opacity would also wash out readable labels. */
+html[data-site-theme="light"] :is(.header-account-panel,.account-center-dialog,.site-auth-dialog,.account-membership-dialog,.ai-watermark-dialog,.workbench-account-page) :is(button:disabled,a[aria-disabled=true]){opacity:1!important;background:var(--site-raised)!important;color:var(--site-muted)!important;border-color:var(--site-line)!important;box-shadow:none!important;cursor:not-allowed;filter:none}
+html[data-site-theme="light"] :is(.header-account-panel,.account-center-dialog,.site-auth-dialog,.account-membership-dialog,.ai-watermark-dialog,.workbench-account-page) :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid var(--site-accent)!important;outline-offset:3px;box-shadow:none!important}
+html[data-site-theme="light"] .ai-watermark-control input:focus-visible+.ai-watermark-switch{outline-color:var(--site-accent)}
+html[data-site-theme="light"] .workbench-account-page #credit-shop-link.button.primary{background:var(--site-panel)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important}
+html[data-site-theme="light"] .workbench-account-page #credit-shop-link.button.primary:hover{background:var(--site-raised)!important;filter:none}
+html[data-site-theme="light"] .workbench-account-page .workbench-history-policy{color:var(--site-muted)!important}
+html[data-site-theme="light"] .workbench-account-page .workbench-history-policy summary{color:var(--site-text)!important}
+html[data-site-theme="light"] .workbench-account-page .workbench-history-policy p{background:var(--site-field)!important;color:var(--site-muted)!important;border-color:var(--site-line)!important}
+html[data-site-theme="light"] .workbench-account-page .history-row :is(.ticket-id,.text-button,p){color:var(--site-muted)!important}
+html[data-site-theme="light"] :is(#workbench-account-page,#account-dialog,.site-auth-dialog,.account-membership-dialog,.ai-watermark-dialog) :is(button:disabled,a[aria-disabled=true]){opacity:1!important;background:var(--site-raised)!important;color:var(--site-muted)!important;border-color:var(--site-line)!important;box-shadow:none!important}
+html[data-site-theme="light"] .workbench-account-page .workbench-task-badge{background:#fff7e6!important;border-color:#d4b77b!important;color:var(--site-warning)!important}
+html[data-site-theme="light"] .workbench-account-page .workbench-task-badge.complete{background:var(--site-selected)!important;border-color:var(--site-accent-line)!important;color:var(--site-success)!important}
+html[data-site-theme="light"] .workbench-account-page .workbench-task-badge.running{background:var(--site-raised)!important;border-color:var(--site-line-strong)!important;color:var(--site-text)!important}
+
+/* White personal center: identity, wallet, services, destinations and appearance
+   form separate visual groups while retaining the original DOM and interaction order. */
+html[data-site-theme="light"] #header-account-panel{display:flex;flex-direction:column;gap:6px;width:340px;padding:20px;border-radius:18px;font-size:14px;line-height:1.65;box-shadow:0 18px 56px #20252b24,0 2px 8px #20252b0a}
+html[data-site-theme="light"] #header-account-panel .header-account-profile{order:1;gap:12px;padding:0 0 14px;margin:0 0 2px;border-bottom:0}
+html[data-site-theme="light"] #header-account-panel .header-account-profile .header-avatar{width:42px;height:42px;font-size:17px;border-radius:14px}
+html[data-site-theme="light"] #header-account-panel .header-account-name{font-size:16px;line-height:1.5}
+html[data-site-theme="light"] #header-account-panel .header-account-profile small{font-size:12px;line-height:1.6;margin-top:2px}
+html[data-site-theme="light"] #header-account-panel .header-wallet{order:2;padding:14px 16px 0;background:var(--site-field);border:1px solid var(--site-line);border-bottom:0;border-radius:12px 12px 0 0;font-size:13px}
+html[data-site-theme="light"] #header-account-panel .header-wallet strong{font-size:28px;font-weight:750;line-height:1.25;letter-spacing:-.5px}
+html[data-site-theme="light"] #header-account-panel .header-credit-breakdown{order:3;padding:8px 16px 14px;margin:-6px 0 8px;background:var(--site-field);border:1px solid var(--site-line);border-top:0;border-radius:0 0 12px 12px;gap:5px 10px}
+html[data-site-theme="light"] #header-account-panel .header-credit-breakdown>span{padding:0;border:0;font-size:12px;line-height:1.65;white-space:normal}
+html[data-site-theme="light"] #header-account-panel .header-credit-breakdown strong{font-size:12px}
+html[data-site-theme="light"] #header-account-panel .header-credit-breakdown .credit-legacy-note{font-size:11px}
+html[data-site-theme="light"] #header-account-panel .header-member-card{order:4;margin:0;padding:12px 14px;border-radius:11px;min-height:44px}
+html[data-site-theme="light"] #header-account-panel .header-member-card strong{font-size:13px}
+html[data-site-theme="light"] #header-account-panel .header-storage-card{order:5;margin:0 0 8px;padding:12px 14px;border-radius:11px}
+html[data-site-theme="light"] #header-account-panel .header-storage-head{font-size:12px}
+html[data-site-theme="light"] #header-account-panel .header-storage-card>strong{margin-top:6px;font-size:16px;line-height:1.5}
+html[data-site-theme="light"] #header-account-panel :is(.header-member-card,.header-storage-card) button{min-height:32px;font-size:12px;padding:5px 10px;border-radius:7px}
+html[data-site-theme="light"] #header-account-panel>a{order:6;min-height:42px;padding:10px 12px;border-radius:9px;font-size:14px;line-height:1.55}
+html[data-site-theme="light"] #header-account-panel>.ai-watermark-entry{order:7;min-height:42px;padding:10px 12px;border-radius:9px;font-size:14px;line-height:1.55}
+html[data-site-theme="light"] #header-account-panel .site-theme-picker{order:8;margin:8px 0 2px;padding:16px 0 0;border-bottom:0}
+html[data-site-theme="light"] #header-account-panel .site-theme-title{font-size:12px;margin:0 0 10px}
+html[data-site-theme="light"] #header-account-panel .site-theme-options{gap:8px}
+html[data-site-theme="light"] #header-account-panel .site-theme-options button{min-height:40px;border-radius:8px;font-size:12px;gap:7px}
+html[data-site-theme="light"] #header-account-panel #account-bar-logout{order:9;margin:8px 0 0;padding:12px;border-radius:0 0 8px 8px;min-height:42px;font-size:13px}
+html[data-site-theme="light"] .workbench-account-page #account-signed-in{max-width:1360px;grid-template-columns:230px minmax(0,1fr);min-height:calc(100dvh - 90px)}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-sidebar{padding:32px 20px;gap:26px;background:var(--site-bg)!important;border-right:0}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-kicker{font-size:19px;margin-inline:10px;letter-spacing:0}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-sidebar .account-profile{padding:0 8px 22px;gap:12px}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-nav{gap:7px}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-nav .workbench-tab{min-height:48px;padding:12px 14px;border:0;border-radius:10px;font-size:14px;line-height:1.6}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-nav .workbench-tab[aria-selected=true]{background:var(--site-panel)!important;box-shadow:0 2px 7px #20252b0a,inset 3px 0 var(--site-text)!important;font-weight:700}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-body{padding:40px clamp(24px,3.5vw,48px);max-width:1120px}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-heading{margin-bottom:30px;gap:18px}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-heading h1{font-size:28px;letter-spacing:-.3px;line-height:1.4}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-description{max-width:640px;font-size:14px;line-height:1.8;margin-top:10px}
+html[data-site-theme="light"] .workbench-account-page :is(.workbench-account-stat,.account-wallet-summary,.credit-redeem-panel,.credit-ledger,.account-security-card,.account-guide-card,.account-design-case,#history-section){border-radius:16px;box-shadow:0 3px 12px #20252b04}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-stat{padding:24px;gap:12px}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-stat span{font-size:13px;line-height:1.6}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-stat strong{font-size:32px;line-height:1.3}
+html[data-site-theme="light"] .workbench-account-page .history-row{padding-block:22px;row-gap:12px}
+html[data-site-theme="light"] .workbench-account-page .history-row strong{font-size:15px;line-height:1.7}
+html[data-site-theme="light"] .workbench-account-page .history-row p{font-size:13px;line-height:1.8;margin-top:7px}
+html[data-site-theme="light"] .workbench-account-page .history-row .button{min-height:40px;padding:9px 14px;border-radius:8px}
+html[data-site-theme="light"] .workbench-account-page :is(.credit-ledger summary,.account-guide-card>h3){font-size:16px;line-height:1.6}
+html[data-site-theme="light"] .workbench-account-page .credit-transaction{padding:17px 0;line-height:1.8}
+html[data-site-theme="light"] .workbench-account-page .account-wallet-summary .credit-balance{font-size:38px;margin-block:14px}
+html[data-site-theme="light"] .workbench-account-page .credit-breakdown{gap:8px 14px;line-height:1.8}
+html[data-site-theme="light"] .workbench-account-page .credit-breakdown>span{border:0;padding:0;font-size:13px}
+html[data-site-theme="light"] .workbench-account-page .credit-breakdown strong{font-size:13px}
+html[data-site-theme="light"] .workbench-account-page .workbench-account-group .help{background:transparent!important}
+html[data-site-theme="light"] #workbench-account-page .help{background:transparent!important}
+html[data-site-theme="light"] .workbench-account-page .credit-ledger summary::after{color:var(--site-muted)!important}
+html[data-site-theme="light"] .account-membership-dialog .membership-entry-actions .membership-buy:hover:not(:disabled):not([aria-disabled=true]){background:var(--site-accent-hover)!important;color:var(--site-ink)!important}
+html[data-site-theme="light"] #workbench-account-page .workbench-account-group button[disabled]:disabled,html[data-site-theme="light"] #account-dialog button[disabled]:disabled,html[data-site-theme="light"] .workbench-account-page #credit-shop-link.button.primary[aria-disabled=true]{background:var(--site-raised)!important;border-color:var(--site-line)!important;color:var(--site-muted)!important;opacity:1!important;filter:none}
+@media(max-width:900px){html[data-site-theme="light"] .workbench-account-page #account-signed-in{grid-template-columns:200px minmax(0,1fr)}html[data-site-theme="light"] .workbench-account-page .workbench-account-body{padding:28px 24px}html[data-site-theme="light"] .workbench-account-page .workbench-account-sidebar{padding:28px 14px}}
+@media(max-width:760px){html[data-site-theme="light"] .workbench-account-page #account-signed-in{display:block}html[data-site-theme="light"] .workbench-account-page .workbench-account-sidebar{padding:20px 16px 12px;gap:16px;border-bottom:1px solid var(--site-line)}html[data-site-theme="light"] .workbench-account-page .workbench-account-nav{gap:8px}html[data-site-theme="light"] .workbench-account-page .workbench-account-nav .workbench-tab{min-height:44px;padding:10px 12px;font-size:13px}html[data-site-theme="light"] .workbench-account-page .workbench-account-nav .workbench-tab[aria-selected=true]{box-shadow:0 2px 7px #20252b0a!important}html[data-site-theme="light"] .workbench-account-page .workbench-account-body{padding:26px 16px}html[data-site-theme="light"] .workbench-account-page .workbench-account-heading h1{font-size:24px}html[data-site-theme="light"] .workbench-account-page .workbench-account-stat{padding:16px 12px}html[data-site-theme="light"] .workbench-account-page .workbench-account-stat strong{font-size:25px}html[data-site-theme="light"] .workbench-account-page .account-wallet-summary .credit-balance{font-size:34px}}
+@media(max-width:420px){html[data-site-theme="light"] #header-account-panel{width:calc(100vw - 24px);padding:16px;border-radius:14px}}

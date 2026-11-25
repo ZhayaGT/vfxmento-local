@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="195 300 490 400" role="img" aria-label="VFX Mentor">
+  <defs>
+    <linearGradient id="body" x1="280" y1="330" x2="520" y2="675" gradientUnits="userSpaceOnUse"><stop stop-color="#d4ff68"/><stop offset=".38" stop-color="#63e883"/><stop offset=".72" stop-color="#2bdfb7"/><stop offset="1" stop-color="#08adc7"/></linearGradient>
+    <linearGradient id="left" x1="295" y1="345" x2="430" y2="590" gradientUnits="userSpaceOnUse"><stop stop-color="#deff7c"/><stop offset=".48" stop-color="#76e652"/><stop offset="1" stop-color="#09bd84"/></linearGradient>
+    <linearGradient id="fold" x1="622" y1="342" x2="564" y2="501" gradientUnits="userSpaceOnUse"><stop stop-color="#c5fff2"/><stop offset=".4" stop-color="#70e6da"/><stop offset="1" stop-color="#078f94"/></linearGradient>
+    <linearGradient id="front" x1="513" y1="409" x2="562" y2="668" gradientUnits="userSpaceOnUse"><stop stop-color="#c1fff2"/><stop offset=".38" stop-color="#88eaf0"/><stop offset=".72" stop-color="#48cce8"/><stop offset="1" stop-color="#299cc6"/></linearGradient>
+  </defs>
+  <path fill="url(#body)" d="M219 336C276 314 348 331 395 365C444 400 448 438 431 487C421 519 421 549 433 574C447 603 469 609 490 598C514 585 527 558 519 533L581 528C612 569 577 633 536 659C502 681 469 685 438 667C388 639 359 583 339 526L310 446C285 380 256 343 219 336Z"/>
+  <path fill="url(#left)" d="M219 336C276 314 348 331 395 365C444 400 448 438 431 487C421 519 421 549 433 574C440 588 449 598 460 602C397 580 353 532 330 476L310 426C285 369 256 343 219 336Z"/>
+  <path fill="url(#fold)" d="M548 382C581 367 642 363 653 325C669 368 631 413 612 444C595 472 588 491 594 518L548 481C521 451 519 410 548 382Z"/>
+  <path fill="url(#front)" d="M548 382C517 405 531 438 555 462C578 486 598 506 602 533C613 592 567 647 508 672C539 650 548 620 542 592C535 556 510 520 489 492C467 463 473 445 488 424C505 405 527 391 548 382Z"/>
+</svg>

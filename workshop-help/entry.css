@@ -1,0 +1,8 @@
+.workshop-help-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0}
+.workshop-help-heading h2{margin:0}
+.workshop-manual-link{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #425439;border-radius:5px;background:#d4ff6809;color:#d4e9a5;font-size:12px;font-weight:500;line-height:1.5;text-decoration:none;white-space:nowrap}
+.workshop-manual-link:hover{background:#d4ff6817;border-color:#819b57;color:#e4ffb4}
+.workshop-manual-link:focus-visible{outline:2px solid #d4ff68;outline-offset:3px}
+#modal-help .modal-hd,#help-dialog .dialog-heading{gap:12px}
+#modal-help #help-close,#help-dialog [data-close]{flex-shrink:0}
+@media(max-width:420px){.workshop-help-heading{gap:6px 10px}.workshop-manual-link{padding:5px 6px;font-size:11px}}

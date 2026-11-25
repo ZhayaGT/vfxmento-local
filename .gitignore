@@ -1,0 +1,11 @@
+node_modules/
+output/
+downloads/
+assets/shockwave-textures/
+scripts/export-shockwave-textures.cjs
+scripts/finish-shockwave-textures.py
+.env
+.env.*
+*.log
+playwright-report/
+test-results/

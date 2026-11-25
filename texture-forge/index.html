@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<!-- Show a styled loading shell before asynchronous editor resources arrive. -->
+<style id="texture-boot-style">
+html{background:#0b1018;color-scheme:dark}body{margin:0}
+html:not([data-texture-ready]) body>:not(#texture-boot):not(script):not(style){visibility:hidden!important}
+#texture-boot{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;box-sizing:border-box;padding:28px;background:radial-gradient(ellipse at 50% 42%,#192431 0,#0b1018 65%);color:#e7edf3;font:14px/1.7 Inter,"Microsoft YaHei","PingFang SC",sans-serif;text-align:center}
+#texture-boot[hidden]{display:none!important}
+#texture-boot .texture-boot-card{width:min(320px,100%)}
+#texture-boot .texture-boot-icon{display:grid;place-items:center;width:64px;height:64px;box-sizing:border-box;margin:0 auto 24px;border:1px solid #d4ff682e;border-radius:18px;background:#d4ff6809;color:#d4ff68}
+#texture-boot svg{width:32px;height:32px}
+#texture-boot .texture-boot-brand{margin:0 0 8px;color:#8b9aac;font-size:11px;letter-spacing:.16em}
+#texture-boot h1{margin:0;font-size:22px;font-weight:600;letter-spacing:.04em}
+#texture-boot p.texture-boot-detail{min-height:24px;margin:10px 0 24px;color:#8b9aac;font-size:12px}
+#texture-boot .texture-boot-track{height:2px;overflow:hidden;border-radius:2px;background:#293747}
+#texture-boot .texture-boot-track::after{content:"";display:block;width:40%;height:100%;border-radius:inherit;background:#d4ff68;animation:texture-boot-progress 1.5s ease-in-out infinite}
+#texture-boot .texture-boot-recovery{margin-top:20px;visibility:hidden;animation:texture-boot-help 0s 12s forwards}
+#texture-boot .texture-boot-recovery p{margin:0 0 10px;color:#8b9aac;font-size:12px}
+#texture-boot a{display:inline-block;border:1px solid #435269;border-radius:7px;padding:6px 18px;color:#dbe8f3;font-size:12px;text-decoration:none}
+#texture-boot a:hover{background:#233143;border-color:#8b9aac}
+#texture-boot a:focus-visible{outline:2px solid #d4ff68;outline-offset:4px}
+#texture-boot[data-state=error] .texture-boot-track{display:none}
+#texture-boot[data-state=error] .texture-boot-recovery p{display:none}
+#texture-boot[data-state=error] .texture-boot-recovery{visibility:visible;animation:none}
+@keyframes texture-boot-progress{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@keyframes texture-boot-help{to{visibility:visible}}
+@media(prefers-reduced-motion:reduce){#texture-boot .texture-boot-track::after{animation:none;width:100%;opacity:.6}}
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Texture Forge | VFXMento</title>
+<meta name="description" content="Create game textures with procedural generators, particle trails, layered editing, color curves, seamless tiling, and PNG, normal-map, sprite-sheet, and GIF export." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="VFXMento" />
+<meta property="og:title" content="Texture Forge | VFXMento" />
+<meta property="og:description" content="Create game textures with procedural generators, particle trails, layered editing, color curves, seamless tiling, and PNG, normal-map, sprite-sheet, and GIF export." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Texture Forge | VFXMento" />
+<meta name="twitter:description" content="Create game textures with procedural generators, particle trails, layered editing, color curves, seamless tiling, and PNG, normal-map, sprite-sheet, and GIF export." />
+<link rel="stylesheet" href="./styles.css" />
+<link rel="stylesheet" href="./motion-vectors.css" />
+<link rel="stylesheet" href="/preview-density.css" />
+<link rel="stylesheet" href="./layer-transform.css" />
+<link rel="stylesheet" href="./local-workspace.css" />
+<script src="/shared-color-picker.js" defer></script>
+
+
+<link rel="icon" href="/favicon.svg?v=ribbon-20261025" />
+
+
+<script>
+window.__LOCAL_TEXTURE_MODE__ = true;
+window.addEventListener('error', event => {
+  if (/workshop-assistant|account-cloud-projects/.test(event.filename || '')) event.preventDefault();
+});
+</script>
+<script src="./js/index-inline-1.js"></script>
+
+
+
+
+</head>
+<body>
+<div id="texture-boot" role="status" aria-live="polite" aria-label="Texture Forge loading status">
+  <div class="texture-boot-card">
+    <div class="texture-boot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 15 5-5 4 4 4-6 5 7"/></svg></div>
+    <p class="texture-boot-brand">VFXMENTO · TEXTURE FORGE</p>
+    <h1 id="texture-boot-title">Opening Texture Forge</h1>
+    <p id="texture-boot-detail" class="texture-boot-detail">Preparing texture tools and preview canvas…</p>
+    <div class="texture-boot-track" aria-hidden="true"></div>
+    <div class="texture-boot-recovery"><p>Taking a while? Reload to try again.</p><a href="" target="_self">Reload</a></div>
+    <noscript><style>#texture-boot .texture-boot-track,#texture-boot-title,#texture-boot-detail,#texture-boot .texture-boot-recovery{display:none}</style><p>Enable JavaScript to use Texture Forge.</p><a href="/texture-forge/" target="_self">Reload editor</a></noscript>
+  </div>
+</div>
+
+
+<header class="topbar site-header">
+  <a href="/texture-forge/" class="brand"><img src="/favicon.svg?v=ribbon-20261025" width="38" height="38" alt=""><span>VFXMento<span class="brand-sub">Texture Forge</span></span></a>
+  <a href="/model-workshop/" class="local-lab-link">Model Workshop</a>
+  <div id="account-bar" class="account-bar"><details class="local-mode-details"><summary>Local workspace</summary><p id="local-mode-notice">Generate, import, edit, and export on this computer. Local library stores projects and filters in this browser. Upscale and frame interpolation use local models. Shared cloud projects, accounts, and online AI generation require the hosted service.</p></details></div>
+</header>
+
+<section class="workshop-toolbar" aria-label="贴图工坊工具栏">
+  <h1 class="workshop-title" title="未命名贴图工坊工程">未命名贴图工坊工程</h1>
+  <div class="toolbar-canvas">
+    <label class="field">
+      <span>画布</span>
+      <select id="sel-size" class="inp"></select>
+    </label>
+    <span class="field custom-size" id="custom-size" hidden>
+      <input id="in-cust-w" class="inp num-sz" type="number" min="16" max="4096" step="1" title="宽（16–4096）">
+      <span class="cust-x">×</span>
+      <input id="in-cust-h" class="inp num-sz" type="number" min="16" max="4096" step="1" title="高（16–4096）">
+    </span>
+    <div class="seg" id="seg-bg" role="group" aria-label="画布背景">
+      <button data-v="transparent" class="on" type="button">透明</button>
+      <button data-v="black" type="button">黑底</button>
+      <button data-v="white" type="button">白底</button>
+    </div>
+  </div>
+  <div class="toolbar-actions">
+    <button class="mini-btn" id="workshop-feedback-open" type="button" hidden>贴图工坊反馈</button>
+    
+    <button class="help-fab" id="btn-help" title="使用说明" type="button">?</button>
+    <div class="seg icon-seg">
+      <button id="btn-undo" title="撤销 (Ctrl+Z)" disabled type="button">
+        <svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h7.5a6 6 0 0 1 6 6"/></svg>
+      </button>
+      <button id="btn-redo" title="重做 (Ctrl+Shift+Z)" disabled type="button">
+        <svg viewBox="0 0 24 24"><path d="m15 7 4.5 4.5L15 16"/><path d="M19 11.5h-7.5a6 6 0 0 0-6 6"/></svg>
+      </button>
+    </div>
+    <button class="mini-btn" id="btn-quick-save" type="button" data-save-shortcut="Ctrl+S 保存到云端" aria-description="Ctrl+S 保存到云端，Mac 使用 ⌘S" aria-keyshortcuts="Control+S Meta+S">快速存档</button>
+    <details id="texture-local-project" class="texture-local-project"><summary class="mini-btn">本地工程 <span aria-hidden="true">▾</span></summary><div class="texture-local-actions"><button class="mini-btn" id="btn-load" title="从本地文件载入设置" type="button">导入本地文件</button><button class="mini-btn" id="btn-save" title="把当前设置存成本地文件" type="button">存到本地</button></div></details>
+    
+    <button class="mini-btn" id="btn-cloud-presets" type="button" hidden>云端预设</button>
+    <input type="file" id="file-preset" accept=".json,.texforge.json,.zip,.texforge.zip" hidden />
+    <input type="file" id="file-image-assets" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.bmp,.avif,.tga,.tif,.tiff,image/*" multiple hidden />
+    <input type="file" id="file-image" accept=".exr,.png,.jpg,.jpeg,.webp,.gif,.svg,.bmp,.avif,.tga,.tif,.tiff,image/*" hidden />
+    <button id="btn-export" class="btn-primary" type="button">
+      导出
+      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu" id="menu-export" hidden>
+      <button data-act="png" type="button"><b>PNG 贴图</b><span>当前画布内容，保留透明</span></button>
+      <button data-act="jpeg" type="button"><b>JPEG 贴图</b><span>透明区域合成黑底，适合背景图</span></button>
+      <button data-act="webp" type="button"><b>WebP 贴图</b><span>体积更小，支持透明</span></button>
+      <button data-act="bmp" type="button"><b>BMP 贴图</b><span>兼容传统工具，保留透明通道</span></button>
+      <button data-act="tga" type="button"><b>TGA 贴图</b><span>常用于 UE / Unity 资产交换</span></button>
+      <button data-act="normal" type="button"><b>法线图</b><span>由灰度生成切线空间法线</span></button>
+      <button data-act="sheet" type="button"><b>序列图</b><span>按帧铺成网格，供 UE5 翻转书用</span></button>
+      <button data-act="smoke-motion" type="button" hidden><b>Create Motion Vectors</b><span>Create from an enhanced smoke sprite sheet</span></button>
+      <button data-act="gif" type="button"><b>GIF 动图</b><span>循环动图，发预览与参考用</span></button>
+      <button data-act="pack" type="button"><b>通道打包</b><span>R / G / B / A 各取一张图</span></button>
+      <button data-act="clip" type="button"><b>复制到剪贴板</b><span>直接粘进引擎或聊天窗</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工作区 ============ -->
+<nav class="workspace-views" aria-label="Editor panels">
+  <button type="button" data-workspace-view="canvas" aria-pressed="true" aria-controls="texture-stage">Canvas</button>
+  <button type="button" data-workspace-view="library" aria-pressed="false" aria-controls="rail-library">Library</button>
+  <button type="button" data-workspace-view="params" aria-pressed="false" aria-controls="rail-params">Parameters</button>
+  <button type="button" data-workspace-view="layers" aria-pressed="false" aria-controls="rail-layers">Layers</button>
+</nav>
+<main class="workspace">
+
+  <!-- 图库（左栏） -->
+  <aside class="panel rail-library" id="rail-library">
+    <div class="panel-hd">
+      <h2>类型浏览器 <span class="hd-count" id="lib-count">—</span></h2>
+      <button class="mini-btn library-toggle" id="btn-collapse-lib" title="折叠类型浏览器" aria-label="折叠类型浏览器" aria-controls="rail-library" aria-expanded="true" type="button"><svg class="library-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg> 折叠</button>
+    </div>
+    <div class="panel-bd">
+      <input type="search" id="in-search" class="inp full search" placeholder="搜类型 / 用途，如 火焰、光环、故障、噪波" autocomplete="off" />
+      <div class="lib-tabs" id="lib-tabs"></div>
+      <div class="cat-row" id="cat-row"></div>
+      <p class="hint compact" id="lib-qline" hidden>正在搜索。点「全部」页签可清掉筛选。</p>
+      <div class="thumb-grid" id="thumb-grid"></div>
+    </div>
+  </aside>
+
+  <!-- 参数 -->
+  <aside class="panel rail-params" id="rail-params">
+    <div class="panel-hd">
+      <h2>图层参数 <small class="params-range-note">可以填超出范围的数值</small></h2>
+      <input id="in-param-search" class="inp param-search" type="search" placeholder="搜索参数" aria-label="搜索图层参数（中文或英文）" autocomplete="off" spellcheck="false">
+      <button class="mini-btn" id="btn-rasterize-layer" title="栅格化后可使用画笔、涂抹、橡皮擦、AI 补缝和本地无缝化。会新增静态图片层，并隐藏保留原图层，方便返回修改。" type="button">栅格化图层</button>
+    </div>
+    <div class="image-assets-status" id="image-assets-status" hidden><span></span><button class="mini-btn" type="button" id="btn-relink-images">补齐本地图片</button></div>
+    <div class="panel-bd" id="params-body"></div>
+  </aside>
+
+  <!-- 舞台 -->
+  <section class="stage" id="texture-stage" aria-label="Texture preview">
+    <div class="stage-bar">
+      <div class="stage-left">
+        <label class="polar-preview-toggle" title="开：查看贴图卷成圆环后的效果；关：编辑展开贴图。导出始终保留展开 UV。">
+          <input id="toggle-polar-preview" type="checkbox" role="switch"><span>极坐标预览</span>
+        </label>
+        <button class="mini-btn" id="btn-fit" title="适应窗口" type="button">适应窗口</button>
+        <div class="canvas-zoom-control">
+          <input class="canvas-zoom-slider" id="btn-actual" type="range" min="20" max="400" step="1" value="100" title="拖动自由缩放预览：20%–400%" aria-label="画布缩放比例">
+          <output class="zoom-label" id="zoom-label" for="btn-actual">适应</output>
+        </div>
+        <div class="canvas-guides-control">
+          <button class="mini-btn" id="btn-guides" type="button" aria-expanded="false" aria-controls="canvas-guides-panel" title="显示白色虚线辅助线，设置横向和纵向数量">辅助线</button>
+          <section id="canvas-guides-panel" role="group" aria-label="画布辅助线设置" hidden>
+            <header><strong>画布辅助线</strong><button class="mini-btn" id="canvas-guides-close" type="button" aria-label="关闭辅助线设置">×</button></header>
+            <label class="canvas-guides-switch"><input id="canvas-guides-enabled" type="checkbox" role="switch"><span>显示辅助线</span></label>
+            <label class="canvas-guides-count" for="canvas-guides-horizontal"><span>横向数量</span><input class="inp" id="canvas-guides-horizontal" type="number" min="0" max="50" step="1" value="1" aria-describedby="canvas-guides-hint"></label>
+            <label class="canvas-guides-count" for="canvas-guides-vertical"><span>纵向数量</span><input class="inp" id="canvas-guides-vertical" type="number" min="0" max="50" step="1" value="1" aria-describedby="canvas-guides-hint"></label>
+            <label class="canvas-guides-transparency" for="canvas-guides-transparency"><span>透明度</span><output id="canvas-guides-transparency-value" for="canvas-guides-transparency">90%</output><input id="canvas-guides-transparency" type="range" min="0" max="100" step="1" value="90" aria-describedby="canvas-guides-transparency-hint"></label>
+            <p id="canvas-guides-transparency-hint">0% 隐藏 · 100% 完全显示</p>
+            <p id="canvas-guides-hint">每个方向 0–50 条，均匀分布。设为 0 隐藏该方向。仅辅助预览，不影响导出。</p>
+          </section>
+        </div>
+      </div>
+      <div class="stage-right">
+        <button class="mini-btn" id="btn-depth" type="button">位深：8位</button>
+        <div class="tile-ctl" id="tile-ctl" title="四方连续检查：把画面平铺满窗口，看接缝对不对得上">
+          <button class="mini-btn" id="btn-tile" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" class="ic-tile"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+            <span>四方连续</span>
+          </button>
+          <select class="inp tile-sel" id="tile-n" title="平铺格数" hidden>
+            <option value="2">2 × 2</option>
+            <option value="3" selected>3 × 3</option>
+            <option value="4">4 × 4</option>
+            <option value="6">6 × 6</option>
+            <option value="8">8 × 8</option>
+          </select>
+        </div>
+        <span class="time-label" id="time-label">t = 0.00 s</span>
+        <button class="mini-btn" id="btn-play" title="播放 / 暂停动画预览 (空格)" type="button">
+          <svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span>播放</span>
+        </button>
+        <span class="stage-info" id="stage-info">—</span>
+      </div>
+    </div>
+    <div class="ring-preview-controls" id="ring-preview-controls" hidden>
+      <label>圆弧 <select class="inp" id="ring-sweep"><option value="90">90°</option><option value="180">180°</option><option value="270" selected>270°</option><option value="360">360°</option></select></label>
+      <label>环带宽 <input id="ring-width" type="range" min="15" max="85" value="50" step="1"><output id="ring-width-value" for="ring-width">50%</output></label>
+      <span>U 沿圆弧 · V 从外刃到内缘 · 导出保留展开 UV</span>
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="gl" width="1024" height="1024"></canvas>
+      <svg id="canvas-guides" aria-hidden="true" focusable="false" hidden></svg>
+      <div class="preview-preparing" id="preview-preparing" role="status" hidden><span class="spin" aria-hidden="true"></span><span>正在准备画面，可继续调整参数…</span></div>
+    </div>
+    <button class="lib-reopen" id="btn-reopen-lib" hidden title="展开类型浏览器" aria-controls="rail-library" aria-expanded="false" type="button"><svg class="library-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span>展开图库</span></button>
+  </section>
+
+  <!-- 图层（右栏） -->
+  <aside class="panel rail-layers" id="rail-layers">
+    <div class="panel-hd">
+      <h2>图层</h2>
+      <button class="mini-btn" id="btn-import-image" title="导入本地贴图为图层（PNG/JPG/WebP/GIF/AVIF/SVG/BMP/TGA；TIFF 请先转换为 PNG）" type="button">导入贴图</button>
+      <button class="mini-btn" id="btn-add-layer" title="新建图层" type="button">＋</button>
+    </div>
+    <div class="panel-bd">
+      <ul class="layer-list" id="layer-list"></ul>
+    </div>
+    <div class="panel-ft col">
+      <div class="ft-row">
+        <button class="mini-btn" id="btn-move-up" title="上移一层" type="button">上移</button>
+        <button class="mini-btn" id="btn-move-down" title="下移一层" type="button">下移</button>
+      </div>
+      <div class="ft-row">
+        <button class="mini-btn" id="btn-duplicate" title="复制当前图层" type="button">复制</button>
+        <button class="mini-btn" id="btn-del-layer" title="删除当前图层" type="button">删除</button>
+      </div>
+      <button class="mini-btn wide" id="btn-samples" type="button">内置样例</button>
+    </div>
+  </aside>
+</main>
+
+<!-- ============ 底栏 ============ -->
+<section class="dock collapsed" id="dock">
+  <div class="dock-hd">
+    <button class="mini-btn" id="btn-manage-samples" type="button" hidden>管理样例</button>
+    <div class="dock-tabs" id="dock-tabs">
+      <button data-pane="global" class="on" type="button">全局设置</button>
+      <button data-pane="post" type="button">后处理 <em>16</em></button>
+      <button data-pane="sheet" type="button">序列图 / GIF</button>
+      <button data-pane="presets" type="button">本页预设</button>
+      <button data-pane="quick" type="button">快速开始</button>
+    </div>
+    <button class="mini-btn" id="dock-toggle" title="收起 / 展开底栏" type="button">收起</button>
+  </div>
+  <div class="dock-body" id="dock-body">
+    <div class="dock-pane" id="pane-global"></div>
+    <div class="dock-pane" id="pane-post" hidden></div>
+    <div class="dock-pane" id="pane-sheet" hidden></div>
+    <div class="dock-pane" id="pane-presets" hidden></div>
+    <div class="dock-pane" id="pane-quick" hidden></div>
+  </div>
+</section>
+
+<!-- ============ 通道打包弹窗 ============ -->
+<div class="modal" id="modal-pack" hidden>
+  <div class="modal-box">
+    <div class="modal-hd">
+      <h2>通道打包</h2>
+      <button class="mini-btn" id="pack-close" type="button">✕</button>
+    </div>
+    <p class="hint">把不同图层或最终结果分到 R / G / B / A 四个通道，压成一张 PNG。常用于打包「遮罩 + 溶解 + 发光 + 扰动」。<br />注意：A 通道若当作数据用，本工具会走自己写的无损 PNG 编码，不会因为画布预乘 alpha 而丢数据。</p>
+    <div class="pack-grid" id="pack-grid"></div>
+    <div class="modal-ft">
+      <button class="mini-btn" id="pack-cancel" type="button">取消</button>
+      <button class="btn-primary" id="pack-run" type="button">生成并下载</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 说明弹窗 ============ -->
+<div class="modal" id="modal-help" hidden>
+  <div class="modal-box wide">
+    <div class="modal-hd">
+      <div class="workshop-help-heading"><h2>Texture Forge help</h2><a class="workshop-manual-link" hidden href="#modal-help">Editor help</a></div>
+      <button class="mini-btn" id="help-close" type="button" aria-label="Close help">✕</button>
+    </div>
+    <div class="help-body">
+      <h3>Create a texture</h3>
+      <ol>
+        <li><b>Choose a type.</b> Browse the Library, search by name, or filter by category. Thumbnails show the generated shape in grayscale.</li>
+        <li><b>Adjust parameters.</b> Use the sliders or enter precise values in the number fields. Double-click a slider or its value to restore the default.</li>
+        <li><b>Build with layers.</b> Add, duplicate, reorder, and hide layers in the Layers panel. Combine textures with blend modes, opacity, and color ramps.</li>
+        <li><b>Check and export.</b> Use Tile preview to inspect seams. Open Export to save a texture, normal map, sprite sheet, or animated GIF.</li>
+      </ol>
+      <h3>Navigate the editor</h3>
+      <ul>
+        <li><b>Pan and zoom.</b> Drag the preview with the left mouse button. While painting, erasing, or smudging, pan with the middle mouse button. Fit to window recenters the view. These controls do not change the exported image.</li>
+        <li><b>Guides.</b> Open Guides above the canvas. Set 0–50 horizontal or vertical guides; 0 hides that direction. Guides follow zoom and pan and are excluded from exports.</li>
+        <li><b>Panels.</b> Drag the dividers to resize desktop panels. Double-click a divider to restore its width. On smaller screens, switch between Canvas, Library, Parameters, and Layers using the panel tabs.</li>
+        <li><b>Precise values.</b> Press Enter or click outside a number field to apply a value. Escape cancels the edit. Arrow keys adjust by the parameter step. Supported fields allow values beyond the initial slider range.</li>
+      </ul>
+      <h3>Color, images, and painting</h3>
+      <ul>
+        <li><b>Colorize.</b> A gradient ramp maps grayscale values to colors. Choose a built-in ramp or add your own color stops. Solid color applies one color. Image layers use Original image to preserve their colors.</li>
+        <li><b>Import texture.</b> Import PNG, JPEG, WebP, GIF, AVIF, SVG, BMP, TGA, or supported TIFF images from the Layers panel. Animated GIFs import as a still first frame. Convert unsupported formats to PNG first. Images preserve their aspect ratio; large imports may be resized.</li>
+        <li><b>Rasterize layer.</b> Convert the selected layer's current frame into a new image layer for painting. The original layer is hidden and preserved for later parameter editing.</li>
+        <li><b>Brush, eraser, and smudge.</b> Select an image layer to edit its pixels. Adjust size, opacity, hardness, and smudge strength in the parameter panel. Use [ and ] to change brush size, and undo to reverse a stroke.</li>
+        <li><b>Base adjustments.</b> Image layers support brightness, contrast, exposure, levels, hue, saturation, grayscale, and inversion. Use Reset base adjustments to restore them. Legacy settings preserve the appearance of older projects.</li>
+        <li><b>Post-processing.</b> The bottom panel contains blur, bloom, sharpen, pixelation, chromatic aberration, vignette, scanlines, kaleidoscope, mirror tiling, swirl, edge detection, posterization, three-tone mapping, radial mask, black-background removal, and normal-map conversion.</li>
+        <li><b>Remove black background.</b> Converts brightness into transparency and restores straight color. Inspect the result on a transparent or white canvas; a black canvas can look unchanged.</li>
+      </ul>
+      <h3>Animation and seamless tiling</h3>
+      <ul>
+        <li><b>Animated textures.</b> Press Play to preview time-dependent effects. Use Sprite sheet / GIF to choose frame count, frame rate, duration, output size, and layout.</li>
+        <li><b>Tile preview.</b> Inspect 2×2, 3×3, 4×4, 6×6, or 8×8 repeats without changing the image. Repeats retain the original aspect ratio and add no separator lines. Export still produces one texture.</li>
+        <li><b>Seamless generation.</b> Enable Seamless tiling under Transform to change the generated texture. This is separate from the preview switch. Check the final composite for seams after transforms or other adjustments.</li>
+        <li><b>Data textures.</b> Vector maps preserve RGB data and normal maps are renormalized. One-way linear gradients and position data are not forced to repeat, because that would change their meaning.</li>
+      </ul>
+      <h3>Save and export</h3>
+      <ul>
+        <li><b>Local project.</b> Use Save locally for a backup, and Load local file to restore it. Projects containing imported images are saved as ZIP archives so the images can be restored with the settings.</li>
+        <li><b>Browser draft.</b> The current workspace is cached in this browser. Clearing browser data removes the cache. Keep a local project backup for long-term storage.</li>
+        <li><b>Image formats.</b> PNG and WebP support transparency. BMP and TGA support 32-bit alpha. JPEG composites transparent areas over black. Normal maps and sprite sheets export as PNG.</li>
+        <li><b>Channel packing.</b> Combine different layers or the final composite into the R, G, B, and A channels of one PNG. The alpha channel can store data without losing values to canvas premultiplication.</li>
+        <li><b>Normal maps.</b> Convert brightness to tangent-space normals. Enable Invert Y when using a DirectX normal-map convention.</li>
+        <li><b>Local availability.</b> Cloud presets, sign-in, online AI generation, seam repair, and server feedback are unavailable. AI tools that require uncached remote models also need those assets before they can run offline.</li>
+      </ul>
+      <h3>Keyboard shortcuts</h3>
+      <ul class="kbd-list">
+        <li><kbd>Ctrl</kbd> + <kbd>Z</kbd> Undo; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> Redo</li>
+        <li><kbd>Space</kbd> Play or pause preview</li>
+        <li><kbd>Ctrl</kbd> + <kbd>S</kbd> Save a local project</li>
+        <li><kbd>Ctrl</kbd> + <kbd>D</kbd> Duplicate layer; <kbd>Delete</kbd> Delete layer</li>
+      </ul>
+      <h3>About Texture Forge</h3>
+      <p>A procedural texture editor for game effects. GIF export uses <code>gifenc</code> by Matt DesLauriers, licensed under MIT, included in <code>js/vendor/</code>. Generated textures can be used in your projects.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-cloud-presets" hidden role="dialog" aria-modal="true" aria-labelledby="cloud-presets-title">
+  <div class="modal-box cloud-presets-box">
+    <div class="modal-hd"><h2 id="cloud-presets-title">我的云端预设</h2><button class="mini-btn" id="cloud-presets-close" type="button" aria-label="关闭云端预设">×</button></div>
+    <div class="modal-bd">
+      <p class="cloud-note">默认仅自己可见，主动分享后可通过短链接打开。云端只保存代码、图层参数和图片引用，不上传本地图片，也不保存封面，普通账号上限为 5 份，会员不限份数。已有超额存档全部保留，可继续加载、覆盖或删除，数量低于上限后可新建。含图片的作品请同时导出 ZIP 工程备份。分享只引用云端预设，不另存快照；删除预设后，对应分享链接将无法打开。</p>
+      <div class="cloud-save-row"><input class="inp" id="cloud-preset-name" maxlength="80" placeholder="给当前预设起个名字" aria-label="预设名称"><button class="mini-btn primary" id="cloud-preset-save" type="button">保存当前到云端</button><button class="mini-btn" id="btn-share" title="保存并分享当前工程，可在云端存档中取消分享" type="button">分享</button><button class="mini-btn" id="cloud-preset-refresh" type="button">刷新</button></div>
+      <p id="cloud-preset-status" role="status" aria-live="polite"></p>
+      <div id="cloud-preset-list" class="cloud-preset-grid"></div>
+      <div id="cloud-preset-preview" hidden><button class="mini-btn" id="cloud-preview-close" type="button">收起预览</button><img alt="预设图片预览"><p class="cloud-note">预览最长边 384 像素；加载后可查看原始尺寸并继续编辑。</p></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal-templates" hidden role="dialog" aria-modal="true" aria-labelledby="templates-title">
+ <div class="modal-box template-library"><div class="modal-hd"><h2 id="templates-title">模板库</h2><button class="mini-btn" id="templates-close" type="button" aria-label="关闭模板库">×</button></div>
+ <div class="template-toolbar"><div class="template-tabs" role="tablist" aria-label="模板库导航"><button type="button" role="tab" id="templates-tab-browse" data-template-tab="browse" aria-selected="true" aria-controls="templates-pane-browse">精选模板</button><button type="button" role="tab" id="templates-tab-submit" data-template-tab="submit" aria-selected="false" aria-controls="templates-pane-submit">分享我的模板</button><button type="button" role="tab" id="templates-tab-mine" data-template-tab="mine" aria-selected="false" aria-controls="templates-pane-mine">我的投稿</button></div><span class="template-reward">采用奖励 <b>100–500</b> 积分</span></div>
+ <p id="templates-status" role="status" aria-live="polite"></p>
+ <div class="modal-bd template-content">
+ <section id="templates-pane-browse" role="tabpanel" aria-labelledby="templates-tab-browse"><div id="templates-list" class="template-grid"></div><button class="mini-btn" id="templates-more" type="button" hidden>加载更多</button></section>
+ <section id="templates-pane-submit" role="tabpanel" aria-labelledby="templates-tab-submit" hidden><div class="template-submit-layout"><div class="template-current"><div id="template-current-preview" class="template-cover"><span>正在生成预览…</span></div><strong>当前画布</strong><small id="template-current-meta"></small></div><div class="template-submit-fields"><h3>分享你的创作</h3><p class="template-caption">被采用后奖励 100–500 积分，并加入模板库。</p><form id="template-submit-form"><label>模板名称<input class="inp" id="template-name" required maxlength="80" placeholder="给作品起个名字"></label><label>简单介绍<textarea class="inp" id="template-description" required minlength="2" maxlength="500" rows="4" placeholder="适合什么效果？有什么使用小技巧？"></textarea></label><label class="template-consent"><input type="checkbox" id="template-consent" required> 同意模板被采用后，供其他用户使用和修改。</label><button class="mini-btn primary" id="template-submit" type="submit">提交审核</button></form></div></div></section>
+ <section id="templates-pane-mine" role="tabpanel" aria-labelledby="templates-tab-mine" hidden><div class="template-mine-heading"><h3>我的投稿</h3><button class="mini-btn" id="templates-refresh" type="button">刷新</button></div><div id="templates-mine"></div><button class="mini-btn" id="templates-mine-more" type="button" hidden>加载更多</button></section>
+ </div><footer id="template-zoom-bar" class="template-footer"><label for="template-zoom">预览大小</label><input id="template-zoom" type="range" min="30" max="100" step="5" value="50" aria-label="模板预览缩放"><output id="template-zoom-value" for="template-zoom">50%</output></footer><div id="template-lightbox" hidden><button class="mini-btn" id="template-lightbox-close" type="button" aria-label="关闭大图">关闭大图 ×</button><img alt="模板大图预览"><strong></strong></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<div class="busy" id="busy" hidden><div class="spin"></div><span id="busy-txt">处理中…</span></div>
+
+
+<script type="module" src="./js/local-entry.js"></script>
+</body>
+</html>

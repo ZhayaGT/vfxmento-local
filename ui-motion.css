@@ -1,0 +1,18 @@
+/* Motion-only standard. No colors, borders, spacing, type or resting layout. */
+@media(prefers-reduced-motion:no-preference){
+  html[data-ui-motion=on] [data-ui-motion-feedback]{
+    transition-property:background-color,border-color,color,box-shadow,scale;
+    transition-duration:var(--ui-motion-release);
+    transition-timing-function:var(--ui-motion-easing);
+  }
+  html[data-ui-motion=on] [data-ui-motion-press]:not(:disabled):active{scale:.98;transition-duration:var(--ui-motion-press)}
+  html[data-ui-motion=on] [data-ui-motion-popover]{opacity:0;translate:0 3px;transition:opacity var(--ui-motion-popoverOut) ease,translate var(--ui-motion-popoverOut) ease,display var(--ui-motion-popoverOut) allow-discrete,overlay var(--ui-motion-popoverOut) allow-discrete}
+  html[data-ui-motion=on] [data-ui-motion-popover]:popover-open{opacity:1;translate:0 0;transition-duration:var(--ui-motion-popoverIn)}
+  @starting-style{html[data-ui-motion=on] [data-ui-motion-popover]:popover-open{opacity:0;translate:0 3px}}
+  html[data-ui-motion=on] dialog[data-ui-motion-dialog][open],html[data-ui-motion=on] dialog[data-ui-motion-dialog]::backdrop{animation:none}
+  html[data-ui-motion=on] dialog[data-ui-motion-dialog][data-ui-motion-opening]::backdrop{animation:ui-backdrop-in var(--ui-motion-dialogIn) ease-out}
+  html[data-ui-motion=on] dialog[data-ui-motion-dialog][data-ui-motion-closing]::backdrop{animation:ui-backdrop-out var(--ui-motion-dialogOut) ease-in both}
+  html[data-ui-motion=on] dialog[data-ui-motion-closing]{pointer-events:none}
+}
+@keyframes ui-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes ui-backdrop-out{from{opacity:1}to{opacity:0}}

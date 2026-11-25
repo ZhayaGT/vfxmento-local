@@ -1,0 +1,1 @@
+export{t as OBJLoader}from"./OBJLoader-k7i9ATm2.js";

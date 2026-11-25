@@ -1,0 +1,5 @@
+.site-header nav,.site-nav,.site-navigation,#account-bar,#model-archives-open,#quick-save-project,#model-wish-open{display:none!important}
+.local-navigation{display:flex;align-items:center;gap:20px;padding:10px 16px;background:#101820;color:#d8e4db;font:13px system-ui;border-bottom:1px solid #39464c}
+.local-navigation a{color:#d6eea0;text-decoration:none}.local-navigation span{margin-left:auto;color:#a1b5ad}
+.local-navigation button{font:inherit;color:#e1e9df;background:#24343a;border:1px solid #5c6b6a;border-radius:4px;padding:5px 10px;cursor:pointer}.local-navigation a:focus-visible,.local-navigation button:focus-visible{outline:2px solid #d7ef80;outline-offset:3px}.local-navigation{flex-wrap:wrap}.site-header{display:none!important}
+.model-module-switch{grid-template-columns:repeat(2,minmax(0,1fr))!important}.model-module-switch button{white-space:normal!important;overflow-wrap:normal;min-width:0;height:auto;min-height:36px;line-height:1.25;padding:6px 3px}

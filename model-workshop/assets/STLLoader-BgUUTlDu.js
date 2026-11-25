@@ -1,0 +1,1 @@
+export{t as STLLoader}from"./STLLoader-Br5VJ3F_.js";

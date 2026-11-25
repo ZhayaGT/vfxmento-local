@@ -1,0 +1,23 @@
+{
+  "name": "vfxmento-local",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "vfxmento": "./bin/vfxmento.mjs"
+  },
+  "scripts": {
+    "dev": "node bin/server.mjs",
+    "start": "node bin/server.mjs",
+    "test:assets": "node tests/asset-cli.cjs",
+    "setup": "playwright-core install chromium",
+    "test": "node tests/server.cjs && node tests/asset-cli.cjs"
+  },
+  "version": "1.0.0",
+  "description": "Local texture and mesh editors with a CLI for AI agents",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
